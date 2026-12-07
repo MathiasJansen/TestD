@@ -1,0 +1,7 @@
+{
+  "test1": {
+    "name": "Testlyd (8s tone)",
+    "audio": "a/test1.wav",
+    "duration": 8
+  }
+}
