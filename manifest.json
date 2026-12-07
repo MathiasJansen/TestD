@@ -3,5 +3,10 @@
     "name": "Testlyd (8s tone)",
     "audio": "a/test1.wav",
     "duration": 8
+  },
+  "mx208f42dxw69": {
+    "name": "Dakota forside video",
+    "audio": "a/mx208f42dxw69.m4a",
+    "duration": 214
   }
 }
