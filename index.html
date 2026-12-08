@@ -49,14 +49,26 @@ async function boot() {
 btn.onclick = async () => {
   if (!audio) return;
   btn.disabled = true;
-  const t = (Date.now() / 1000) % duration;
-  audio.currentTime = t;
+  audio.loop = true;
+  const t = () => (Date.now() / 1000) % duration;
+  audio.currentTime = t();
   try {
     await audio.play();
     document.getElementById('live').style.display = 'block';
     btn.style.display = 'none';
-    // re-sync once shortly after start (mobile seek can be sluggish)
-    setTimeout(() => { audio.currentTime = (Date.now() / 1000) % duration; }, 3000);
+    // loop forever like the screen, and snap back if drift > ~0.8s
+    // (mobile seek can be sluggish, and some phones drift over time)
+    if (!audio._drift) audio._drift = setInterval(() => {
+      if (!audio.paused && Math.abs(audio.currentTime - t()) > 0.8)
+        audio.currentTime = t();
+    }, 3000);
+    setTimeout(() => { if (!audio.paused) audio.currentTime = t(); }, 1500);
+    // a call/notification can pause the audio — offer a resume button
+    audio.onpause = () => {
+      btn.style.display = 'block';
+      btn.disabled = false;
+      btn.textContent = 'Trykk for å fortsette';
+    };
   } catch (e) {
     btn.disabled = false;
     btn.textContent = 'Trykk for å spille av';
